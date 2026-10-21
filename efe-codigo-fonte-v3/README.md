@@ -1,6 +1,6 @@
 # EFE — Protótipo navegável
 
-Redesign independente, versão 2, com sete áreas principais, seis páginas de produto e painel administrativo demonstrativo.
+Redesign independente, versão 3, com sete áreas principais, seis páginas de produto e painel administrativo demonstrativo.
 
 ## Abrir
 
@@ -17,10 +17,10 @@ Também é possível servir `dist/` com um servidor HTTP estático, sem instala�
 - Simulação de Pix, crédito com escolha de 1 a 24 parcelas, débito, frete, carrinho, finalização e acompanhamento de pedido.
 - Perfil individual ou institucional e cotação demonstrativa.
 - Abertura animada com estetoscópio, pulsação, giro e expansão; opção de pular a animação.
-- Fundo que reage ao ponteiro, fotos de equipamentos mescladas em degradê, entrada de elementos ao rolar e controles para reduzir movimentos ou rever a abertura.
+- Fundo que reage ao ponteiro, fotos de equipamentos mescladas em degradê, entrada de elementos ao rolar.
 - Menu móvel e layout responsivo.
 - Painel em `#/admin`: indicadores, pedidos, catálogo/estoque, financeiro, clientes, entregas, relatórios e editores demonstrativos de conteúdo.
-- Tabelas e gráficos com dados fictícios identificados, consulta de pedido e exportação CSV onde disponível.
+- Tabelas e gráficos com dados fictícios, consulta de pedido e exportação CSV onde disponível.
 
 ## Escopo demonstrativo
 

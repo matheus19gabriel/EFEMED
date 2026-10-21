@@ -1,3 +1,4 @@
+/* EFE immersive visual system — layered after the base stylesheet. */
 :root{--atmo-navy:#061b2e;--atmo-slate:#0d3046;--atmo-surface:#123b50;--atmo-teal:#27e1d1;--atmo-blue:#61d8f3;--atmo-text:#eaf6f8;--atmo-soft:#adcad5;--atmo-border:#6ca6ba30}
 html{background:var(--atmo-navy)}
 body{background:radial-gradient(ellipse at 85% 15%,#12536a55,transparent 45%),linear-gradient(150deg,#061b2e,#0b293c 60%,#092538);color:var(--atmo-text);font-size:18px;line-height:1.75;isolation:isolate}

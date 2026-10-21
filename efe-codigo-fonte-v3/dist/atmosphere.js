@@ -1,7 +1,6 @@
 (() => {
   'use strict';
   let motionMode='full';
-  try{const saved=localStorage.getItem('efe-demo-motion');if(saved==='full'||saved==='reduced')motionMode=saved;}catch{}
   const motion={get matches(){return motionMode==='reduced';}};
   document.documentElement.classList.toggle('motion-full',!motion.matches);
   document.documentElement.classList.toggle('motion-reduced',motion.matches);
@@ -15,27 +14,14 @@
   canvas.className = 'atmo-world'; canvas.setAttribute('aria-hidden','true');
   document.body.prepend(canvas);
   const ctx = canvas.getContext('2d');
-  const controls=document.createElement('div');controls.className='atmo-controls';controls.setAttribute('aria-label','Preferências de animação');
-  controls.innerHTML='<button class="atmo-motion-toggle" type="button" aria-pressed="true"><span class="atmo-motion-dot" aria-hidden="true"></span><span><strong>Animações ativas</strong><small>Reduzir movimentos</small></span></button><button class="atmo-replay" type="button" title="Rever a abertura com estetoscópio"><span aria-hidden="true">↻</span> Rever abertura</button>';
-  document.body.append(controls);
-  function updateControls(){
-    const button=controls.querySelector('.atmo-motion-toggle'),replay=controls.querySelector('.atmo-replay');
-    button.setAttribute('aria-pressed',String(!motion.matches));
-    button.querySelector('strong').textContent=motion.matches?'Movimento reduzido':'Animações ativas';
-    button.querySelector('small').textContent=motion.matches?'Ativar animações':'Reduzir movimentos';
-    replay.disabled=motion.matches||document.body.classList.contains('is-admin')||document.body.dataset.route==='admin';
-    replay.title=motion.matches?'Ative as animações para rever a abertura':replay.disabled?'A abertura está disponível nas páginas da loja':'Rever a abertura com estetoscópio';
-  }
   function setMotionMode(mode){
     motionMode=mode;document.documentElement.classList.toggle('motion-full',!motion.matches);document.documentElement.classList.toggle('motion-reduced',motion.matches);
     try{localStorage.setItem('efe-demo-motion',motionMode);}catch{}
     revealObserver?.disconnect();revealObserver=null;
     if(motion.matches){cancelAnimationFrame(frame);frame=0;if(ctx)ctx.clearRect(0,0,width,height);showAll();if(loading)finishLoader();}
     else{main.querySelectorAll('.atmo-reveal').forEach(el=>{if(el.getBoundingClientRect().top>height-35){el.classList.remove('atmo-reveal','atmo-visible');el.style.removeProperty('--atmo-delay');}});startCanvas();refresh();}
-    updateControls();
+    
   }
-  controls.querySelector('.atmo-motion-toggle').addEventListener('click',()=>setMotionMode(motion.matches?'full':'reduced'));
-  controls.querySelector('.atmo-replay').addEventListener('click',()=>{if(motion.matches||loading)return;loaderFinished=false;document.body.classList.remove('atmo-loaded');opening();refresh();});
   function sizeCanvas() {
     width=innerWidth;height=innerHeight;
     const ratio=Math.min(devicePixelRatio||1,1.7);
@@ -112,15 +98,15 @@
     }).catch(finishLoader);
   }
   try{
-    sizeCanvas();updateControls();opening();refresh();startCanvas();
+    sizeCanvas();opening();refresh();startCanvas();
     mutationObserver=new MutationObserver(records=>{if(records.some(r=>r.type==='childList'&&(r.target===main||[...r.addedNodes].some(n=>n.nodeType===1))))refresh();});
     mutationObserver.observe(main,{childList:true,subtree:true});
-    window.addEventListener('efe:route',()=>{if((document.body.dataset.route==='admin'||document.body.classList.contains('is-admin'))&&loading)finishLoader();updateControls();refresh();});
+    window.addEventListener('efe:route',()=>{if((document.body.dataset.route==='admin'||document.body.classList.contains('is-admin'))&&loading)finishLoader();refresh();});
     window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(sizeCanvas,90);},{passive:true});
     window.addEventListener('pointermove',e=>{pointer.targetX=e.clientX;pointer.targetY=e.clientY;pointer.active=true;},{passive:true});
     document.documentElement.addEventListener('pointerleave',()=>{pointer.active=false;});
     document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0;}else startCanvas();});
     window.addEventListener('error',()=>{if(loading)finishLoader();showAll();},{once:true});
   }catch{finishLoader();showAll();}
-  window.EFE_ATMOSPHERE={refresh,skipOpening:finishLoader,setMotionMode,destroy(){cancelAnimationFrame(frame);cancelAnimationFrame(refreshFrame);revealObserver?.disconnect();mutationObserver?.disconnect();finishLoader();canvas.remove();controls.remove();showAll();}};
+  window.EFE_ATMOSPHERE={refresh,skipOpening:finishLoader,setMotionMode,destroy(){cancelAnimationFrame(frame);cancelAnimationFrame(refreshFrame);revealObserver?.disconnect();mutationObserver?.disconnect();finishLoader();canvas.remove();showAll();}};
 })();

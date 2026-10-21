@@ -27,7 +27,7 @@ window.EFE_DATA = {
     {
       id: 'luxascope-auris', name: 'Otoscópio LuxaScope Auris CCT LED 2.5V', shortName: 'LuxaScope Auris CCT', brand: 'Luxamed', category: 'Otoscópios', specialty: 'Otorrinolaringologia', price: 1490, officialPrice: false,
       image: 'assets/product-luxascope.jpg', remoteImage: 'https://www.efe.com.br/images/product/product-347-775.jpg', tag: 'Diagnóstico portátil',
-      description: 'Otoscópio de bolso com seis LEDs em anel e seleção de temperatura de cor. Preço ilustrativo para este protótipo.',
+      description: 'Otoscópio de bolso com seis LEDs em anel e seleção de temperatura de cor.',
       specs: [['Ampliação', '3× · lente pivotante'], ['Iluminação', '6 LEDs · aproximadamente 3.000–6.000 K'], ['Alimentação', '2 pilhas AAA, não inclusas'], ['Desligamento automático', 'Após 3 minutos de inatividade'], ['Espéculos', '2,5 mm e 4,0 mm'], ['Garantia informada', '2 anos'], ['Registro ANVISA informado', '10243860066']],
       dimensions: 'Espéculos de 2,5 e 4,0 mm. Medidas externas: consultar ficha técnica.', includes: 'Otoscópio e 20 espéculos descartáveis: 10 de cada tamanho.',
       source: 'https://www.efe.com.br/produto/otoscopio-luxascope-auris-cct-led-2-5v'
@@ -35,7 +35,7 @@ window.EFE_DATA = {
     {
       id: 'heine-ml4', name: 'Fotóforo HEINE ML4 LED com Bateria na Cabeça', shortName: 'ML4 LED', brand: 'HEINE', category: 'Fotóforos', specialty: 'Cirurgia', price: 18900, officialPrice: false,
       image: 'assets/product-ml4.jpg', remoteImage: 'https://www.efe.com.br/images/product/product-276-513.jpg', tag: 'Iluminação cirúrgica',
-      description: 'Iluminação frontal com foco ajustável e bateria mPack UNPLUGGED na cabeça. Preço ilustrativo para este protótipo.',
+      description: 'Iluminação frontal com foco ajustável e bateria mPack UNPLUGGED na cabeça.',
       specs: [['Intensidade informada', '90.000 lux a 42 cm'], ['Campo iluminado', 'Ø 30–80 mm a 42 cm'], ['Iluminação', 'LEDHQ · ajuste contínuo'], ['Autonomia informada', 'Até 3,5 horas com mPack UNPLUGGED'], ['Configuração', 'Cinta de cabeça ajustável'], ['Catálogo', 'J-008.31.415'], ['Registro ANVISA informado', '10243869007']],
       dimensions: 'Foco: Ø 30–80 mm a 42 cm. Cinta ajustável; medidas externas sob consulta.', includes: 'Fotóforo ML4, cinta L profissional, transformador e bateria de cabeça, conforme configuração informada.',
       source: 'https://www.efe.com.br/produto/fotoforo-heine-ml4-led-com-bateria-na-cabeca'
@@ -43,7 +43,7 @@ window.EFE_DATA = {
     {
       id: 'humeca-d42', name: 'Dermátomo Elétrico HUMECA D42', shortName: 'Dermátomo D42', brand: 'Humeca', category: 'Dermátomos', specialty: 'Cirurgia', price: 48900, officialPrice: false,
       image: 'assets/product-humeca.jpg', remoteImage: 'https://www.efe.com.br/images/product/product-45-353.jpg', tag: 'Para centros cirúrgicos',
-      description: 'Dermátomo elétrico sem fio com ajuste de espessura e guias de redução de largura. Preço ilustrativo para este protótipo.',
+      description: 'Dermátomo elétrico sem fio com ajuste de espessura e guias de redução de largura.',
       specs: [['Largura de corte', '42 mm · guias de 36 e 30 mm'], ['Espessura de corte', '0,1–1,2 mm · incrementos de 0,1 mm'], ['Bateria padrão', 'Íon de lítio · 1.200 mAh'], ['Autonomia informada', 'Até 45 minutos de corte contínuo'], ['Comprimento / peso', '272 mm / 985 g com bateria'], ['Catálogo', 'D-42STS01'], ['Registro ANVISA informado', '10243860054']],
       dimensions: 'Comprimento total: 272 mm. Peso com bateria: 985 g.', includes: 'Dermátomo com bateria padrão e guias de redução de 36 e 30 mm; composição final sob cotação.',
       source: 'https://www.efe.com.br/produto/dermatomo-eletrico-d42'
